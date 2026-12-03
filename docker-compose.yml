@@ -1,7 +1,7 @@
 # Local test setup. Change every password before using this anywhere real.
 services:
   osticket:
-    image: ghcr.io/dtsoden/osticket:1.18.4
+    image: ghcr.io/dtsoden/osticket:1.18.5
     build: .
     ports:
       - "8080:80"

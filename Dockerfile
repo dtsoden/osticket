@@ -1,7 +1,7 @@
 FROM php:8.3-apache
 
 # osTicket release to build. Bump this (and nothing else) to upgrade.
-ARG OSTICKET_VERSION=1.18.4
+ARG OSTICKET_VERSION=1.18.5
 
 # PHP extensions osTicket uses. mbstring, xml, fileinfo, iconv and ctype are
 # already compiled into the base image; opcache only needs enabling.
