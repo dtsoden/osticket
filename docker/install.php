@@ -19,7 +19,7 @@ function env($name, $default = '') {
 $root = '/var/www/html';
 $configFile = $root.'/include/ost-config.php';
 
-// setup.inc.php builds the URL constant (stored as the helpdesk URL) from these.
+// Set up the request environment using the configured helpdesk URL.
 $url = parse_url(rtrim(env('INSTALL_URL', 'http://localhost'), '/'));
 if (!$url || empty($url['host'])) {
     fwrite(STDERR, "INSTALL_URL is not a valid URL\n");
@@ -58,6 +58,7 @@ if (!$installer->check_config()) {
 }
 
 $vars = array(
+    'helpdesk_url' => env('INSTALL_URL', 'http://localhost'),
     'name'        => env('INSTALL_NAME', 'osTicket Helpdesk'),
     'email'       => env('INSTALL_EMAIL'),
     'fname'       => env('ADMIN_FIRSTNAME'),
@@ -83,4 +84,4 @@ if (!$installer->install($vars)) {
     exit(1);
 }
 
-echo "osTicket installed. Staff panel: ".URL."scp/\n";
+echo "osTicket installed. Staff panel: ".rtrim(env('INSTALL_URL', 'http://localhost'), '/')."/scp/\n";
